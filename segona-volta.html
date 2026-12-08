@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Porra segona volta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: old friends filling in a football pool on small phones with large text
+   IDEA the quiniela ticket, one jornada per page, like turning the pages of a booklet
+   PICTURE the 19 jornada buttons that turn green as each one is completed
+   COLOUR the app's own: paper ground, pitch green, signal red for what is missing, amber focus
+   TYPE Archivo condensed heavy for titles and digits, Archivo for text (same as the app)
+   LAYOUT one column at every width; every size in rem so the phone's own text size scales it */
+:root{color-scheme:light dark;--paper:light-dark(#EDEBE1,#141a16);--card:light-dark(#fff,#1d2520);--ink:light-dark(#15201A,#eef0ea);--soft:light-dark(#4E5A54,#a9b3ad);--line:light-dark(#CFCCBD,#38433c);--gespa:#1B5637;--gespa2:light-dark(#2C7A52,#5fb886);--verd:light-dark(#E3F1E8,#1f3a2a);--senyal:light-dark(#B03520,#ff7a63);--ambre:#C98A12;--tint:light-dark(#F7F6F0,#232c26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 'Archivo',-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:40rem;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.cap{background:var(--gespa);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.1rem);padding-bottom:1.1rem}
+.maq{display:inline-block;background:var(--ambre);color:#1a1200;font-size:.85rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;margin-bottom:.4rem}
+h1{font-stretch:75%;font-weight:850;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 .35rem}
+.sub{margin:0;color:#d8eadf}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1rem;margin-top:1rem}
+.card h2{margin:0 0 .25rem;font-size:1.3rem;font-stretch:85%;font-weight:800}
+.card p{margin:0 0 .75rem;color:var(--soft)}
+.noms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.5rem}
+.nom{font:inherit;font-weight:600;min-height:3rem;border:1.5px solid var(--line);background:var(--tint);color:var(--ink);border-radius:.6rem;cursor:pointer;padding:.4rem .5rem;line-height:1.2}
+.qui{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap}
+.qui strong{font-size:1.2rem}
+.lnk{font:inherit;background:none;border:0;color:var(--gespa2);text-decoration:underline;cursor:pointer;padding:.3rem 0}
+.estat{margin:.5rem 0 0;font-size:.95rem;color:var(--soft)}
+.estat.ok{color:var(--gespa2);font-weight:600}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-block:.55rem}
+.bar .wrap{display:flex;align-items:center;gap:.6rem}
+.prog{flex:1 1 2rem;height:.6rem;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gespa2);width:0;transition:width .3s}
+.cnt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{font:inherit;font-weight:700;min-height:3rem;padding:.4rem 1.1rem;border-radius:.6rem;border:0;background:var(--gespa);color:#fff;cursor:pointer;line-height:1.15}
+.btn.sec{background:var(--tint);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.jbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.4rem,1fr));gap:.45rem;margin-top:1rem}
+.jb{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:.6rem;padding:.35rem .2rem;cursor:pointer;display:grid;line-height:1.15;text-align:center}
+.jb b{font-stretch:75%;font-weight:850;font-size:1.25rem}
+.jb small{font-size:.8rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.jb.ple{background:var(--verd);border-color:var(--gespa2)}
+.jb.ple small{color:var(--gespa2);font-weight:700}
+.jb[aria-current=true]{outline:3px solid var(--ambre);outline-offset:1px}
+.jh{scroll-margin-top:7rem;margin-top:1.4rem;border-bottom:2px solid var(--ink);padding-bottom:.3rem}
+.jh h3{margin:0;font-stretch:75%;font-weight:850;font-size:1.9rem;line-height:1.05;letter-spacing:-.01em}
+.jh span{color:var(--soft);font-size:.95rem}
+.ajuda{font-size:.9rem;color:var(--soft);margin:.5rem 0 0}
+.m{display:grid;grid-template-columns:1.1rem minmax(0,1fr) 3.4rem;grid-template-rows:auto auto;column-gap:.6rem;row-gap:.35rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.m .n{grid-row:1/3;align-self:center;color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
+.m .t{font-weight:600;font-size:1.05rem;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.m input{width:3.1rem;height:3.2rem;border:1.5px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);font:inherit;font-stretch:75%;font-weight:800;font-size:1.7rem;text-align:center;padding:0}
+.m input:focus{outline:3px solid var(--ambre);outline-offset:1px;border-color:var(--ambre)}
+.m.ple input{border-color:var(--gespa2)}
+.m.jugat{opacity:.6}
+.m.jugat .tag{grid-column:2/4;font-size:.9rem;color:var(--soft)}
+.off .m input{pointer-events:none;background:var(--tint)}
+.nav{display:flex;gap:.6rem;justify-content:space-between;flex-wrap:wrap;margin:1.2rem 0 2rem}
+.nav .btn{flex:1 1 9rem}
+.peu{font-size:.9rem;color:var(--soft);margin:0 0 3rem}
+.rev{position:fixed;inset:0;z-index:9;background:color-mix(in srgb,var(--ink) 45%,transparent);display:grid;place-items:end center;padding:1rem}
+.rev .box{background:var(--card);color:var(--ink);border-radius:1rem;padding:1.2rem;width:min(36rem,100%);max-height:88svh;overflow:auto;margin-bottom:env(safe-area-inset-bottom,0px)}
+.rev h2{margin:0 0 .4rem;font-stretch:80%;font-weight:850;font-size:1.6rem;line-height:1.1}
+.rev p{margin:0 0 .6rem}
+.falta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1rem}
+.falta button{font:inherit;font-size:.95rem;border:1.5px solid var(--senyal);color:var(--senyal);background:none;border-radius:99px;padding:.3rem .7rem;cursor:pointer}
+.acc{display:flex;gap:.6rem;flex-wrap:wrap}
+.acc .btn{flex:1 1 9rem}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+
+
+<header class="cap"><div class="wrap">
+  <span class="maq" id="maq" hidden>Maqueta · no envia res</span>
+  <span class="maq" id="prv" hidden>Mode prova</span>
+  <h1>Pronòstics de la segona volta</h1>
+  <p class="sub">Porra LSB59 · jornades 20 a 38 · termini: dijous 7 de gener</p>
+</div></header>
+
+<main lang="ca">
+<div class="wrap">
+  <section class="card" id="pasNom">
+    <h2>Qui ets?</h2>
+    <p>Toca el teu nom. Només cal fer-ho la primera vegada.</p>
+    <div class="noms" id="noms"></div>
+  </section>
+  <section class="card" id="pasQui" hidden>
+    <div class="qui"><span>Omplint com a <strong id="quiNom"></strong></span><button class="lnk" id="canvia" type="button">No sóc jo</button></div>
+    <p class="estat" id="estat"></p>
+  </section>
+  <section class="card" id="tancat" hidden>
+    <h2>El termini s'ha acabat</h2>
+    <p style="margin:0">El formulari s'ha tancat el 7 de gener a mitjanit. Si tens cap dubte, parla amb en Conrad.</p>
+  </section>
+</div>
+
+<div class="bar" id="bar" hidden><div class="wrap">
+  <div class="prog"><i id="pi"></i></div><span class="cnt" id="bc"></span>
+  <button class="btn" id="bEnv" type="button">Enviar</button>
+</div></div>
+
+<div class="wrap off" id="full">
+  <nav class="jbs" id="jbs" aria-label="Jornades"></nav>
+  <section id="jor"></section>
+  <div class="nav"><button class="btn sec" id="ant" type="button"></button><button class="btn" id="seg" type="button"></button></div>
+  <p class="peu">Calendari oficial de la Federació. Les dates són les del cap de setmana de cada jornada: LaLiga fixa el dia i l'hora de cada partit unes setmanes abans. Pots enviar tantes vegades com vulguis fins al termini: compta l'últim enviament.</p>
+</div>
+</main>
+
+<div class="rev" id="rev" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="revT">
+  <h2 id="revT"></h2><p id="revP"></p>
+  <div class="falta" id="revF"></div>
+  <div class="acc"><button class="btn" id="revOk" type="button"></button><button class="btn sec" id="revNo" type="button">Tornar al butlletí</button></div>
+</div></div>
+
+<script>
+{
+const CAL = [{"j":20,"d":"2027-01-17","m":[["Atlético de Madrid","Real Sociedad"],["Betis","Deportivo"],["Celta","Valencia"],["FC Barcelona","Elche"],["Getafe","Athletic Club"],["Levante","Espanyol"],["Málaga","Real Madrid"],["Racing","Osasuna"],["Rayo Vallecano","Sevilla"],["Villarreal","Alavés"]]},{"j":21,"d":"2027-01-24","m":[["Alavés","FC Barcelona"],["Athletic Club","Levante"],["Deportivo","Atlético de Madrid"],["Elche","Rayo Vallecano"],["Espanyol","Villarreal"],["Getafe","Osasuna"],["Racing","Celta"],["Real Madrid","Betis"],["Real Sociedad","Málaga"],["Valencia","Sevilla"]]},{"j":22,"d":"2027-01-31","m":[["Atlético de Madrid","Espanyol"],["Betis","Elche"],["Celta","Getafe"],["FC Barcelona","Valencia"],["Levante","Real Sociedad"],["Málaga","Alavés"],["Osasuna","Deportivo"],["Rayo Vallecano","Real Madrid"],["Sevilla","Athletic Club"],["Villarreal","Racing"]]},{"j":23,"d":"2027-02-07","m":[["Alavés","Celta"],["Athletic Club","Osasuna"],["Betis","Sevilla"],["Deportivo","Málaga"],["Elche","Levante"],["Espanyol","Rayo Vallecano"],["FC Barcelona","Atlético de Madrid"],["Getafe","Villarreal"],["Real Sociedad","Real Madrid"],["Valencia","Racing"]]},{"j":24,"d":"2027-02-14","m":[["Celta","Rayo Vallecano"],["Elche","Deportivo"],["Levante","Málaga"],["Osasuna","Atlético de Madrid"],["Racing","Getafe"],["Real Madrid","Athletic Club"],["Real Sociedad","Betis"],["Sevilla","Espanyol"],["Valencia","Alavés"],["Villarreal","FC Barcelona"]]},{"j":25,"d":"2027-02-21","m":[["Alavés","Racing"],["Athletic Club","Celta"],["Atlético de Madrid","Elche"],["Deportivo","Real Sociedad"],["Espanyol","Osasuna"],["FC Barcelona","Levante"],["Málaga","Betis"],["Rayo Vallecano","Getafe"],["Sevilla","Real Madrid"],["Villarreal","Valencia"]]},{"j":26,"d":"2027-02-28","m":[["Athletic Club","FC Barcelona"],["Betis","Villarreal"],["Celta","Espanyol"],["Getafe","Alavés"],["Levante","Deportivo"],["Málaga","Atlético de Madrid"],["Osasuna","Sevilla"],["Racing","Rayo Vallecano"],["Real Madrid","Valencia"],["Real Sociedad","Elche"]]},{"j":27,"d":"2027-03-07","m":[["Alavés","Athletic Club"],["Atlético de Madrid","Celta"],["Deportivo","Getafe"],["Elche","Málaga"],["Espanyol","Racing"],["FC Barcelona","Betis"],["Rayo Vallecano","Osasuna"],["Sevilla","Real Sociedad"],["Valencia","Levante"],["Villarreal","Real Madrid"]]},{"j":28,"d":"2027-03-14","m":[["Alavés","Sevilla"],["Athletic Club","Valencia"],["Betis","Levante"],["Elche","Villarreal"],["FC Barcelona","Deportivo"],["Getafe","Real Sociedad"],["Málaga","Rayo Vallecano"],["Osasuna","Celta"],["Racing","Atlético de Madrid"],["Real Madrid","Espanyol"]]},{"j":29,"d":"2027-03-21","m":[["Atlético de Madrid","Getafe"],["Celta","Real Madrid"],["Espanyol","Athletic Club"],["Levante","Osasuna"],["Racing","Betis"],["Rayo Vallecano","FC Barcelona"],["Real Sociedad","Alavés"],["Sevilla","Elche"],["Valencia","Deportivo"],["Villarreal","Málaga"]]},{"j":30,"d":"2027-04-04","m":[["Athletic Club","Racing"],["Betis","Celta"],["Deportivo","Villarreal"],["Elche","Alavés"],["FC Barcelona","Sevilla"],["Getafe","Espanyol"],["Levante","Rayo Vallecano"],["Málaga","Osasuna"],["Real Madrid","Atlético de Madrid"],["Real Sociedad","Valencia"]]},{"j":31,"d":"2027-04-11","m":[["Alavés","Betis"],["Atlético de Madrid","Levante"],["Celta","Elche"],["Espanyol","Málaga"],["Osasuna","Real Madrid"],["Racing","FC Barcelona"],["Rayo Vallecano","Real Sociedad"],["Sevilla","Deportivo"],["Valencia","Getafe"],["Villarreal","Athletic Club"]]},{"j":32,"d":"2027-04-18","m":[["Alavés","Rayo Vallecano"],["Atlético de Madrid","Sevilla"],["Betis","Athletic Club"],["Deportivo","Celta"],["Elche","Osasuna"],["FC Barcelona","Espanyol"],["Getafe","Real Madrid"],["Levante","Villarreal"],["Málaga","Valencia"],["Real Sociedad","Racing"]]},{"j":33,"d":"2027-04-21","m":[["Athletic Club","Deportivo"],["Celta","FC Barcelona"],["Espanyol","Real Sociedad"],["Getafe","Betis"],["Osasuna","Alavés"],["Racing","Málaga"],["Real Madrid","Elche"],["Sevilla","Levante"],["Valencia","Rayo Vallecano"],["Villarreal","Atlético de Madrid"]]},{"j":34,"d":"2027-05-02","m":[["Atlético de Madrid","Alavés"],["Betis","Valencia"],["Celta","Sevilla"],["Deportivo","Racing"],["Elche","Espanyol"],["FC Barcelona","Osasuna"],["Levante","Real Madrid"],["Málaga","Getafe"],["Rayo Vallecano","Villarreal"],["Real Sociedad","Athletic Club"]]},{"j":35,"d":"2027-05-09","m":[["Alavés","Levante"],["Athletic Club","Málaga"],["Betis","Espanyol"],["Getafe","Elche"],["Osasuna","Real Sociedad"],["Racing","Sevilla"],["Rayo Vallecano","Deportivo"],["Real Madrid","FC Barcelona"],["Valencia","Atlético de Madrid"],["Villarreal","Celta"]]},{"j":36,"d":"2027-05-16","m":[["Atlético de Madrid","Rayo Vallecano"],["Deportivo","Alavés"],["Elche","Athletic Club"],["Espanyol","Valencia"],["Levante","Getafe"],["Málaga","Celta"],["Osasuna","Betis"],["Real Madrid","Racing"],["Real Sociedad","FC Barcelona"],["Sevilla","Villarreal"]]},{"j":37,"d":"2027-05-23","m":[["Alavés","Real Madrid"],["Atlético de Madrid","Athletic Club"],["Celta","Real Sociedad"],["Deportivo","Espanyol"],["FC Barcelona","Málaga"],["Racing","Levante"],["Rayo Vallecano","Betis"],["Sevilla","Getafe"],["Valencia","Elche"],["Villarreal","Osasuna"]]},{"j":38,"d":"2027-05-30","m":[["Athletic Club","Rayo Vallecano"],["Betis","Atlético de Madrid"],["Elche","Racing"],["Espanyol","Alavés"],["Getafe","FC Barcelona"],["Levante","Celta"],["Málaga","Sevilla"],["Osasuna","Valencia"],["Real Madrid","Deportivo"],["Real Sociedad","Villarreal"]]}];
+const URL_ENVIAMENT = 'https://script.google.com/macros/s/AKfycbyVFymKPvdJTndqW4KbepIo2a_QRuk9jZExL4rCWvjvchVjI_kPz2LYlEmrpvFCCBTY/exec';
+const TERMINI = new Date('2027-01-07T23:59:59+01:00');
+const NOMS = ['Xavier Fornt','Conrad Ferrer','Paco Marzá','Ramon Mir','Josep Ma. Caballeria','Jaume Munné','Eudald Pla','Joan Ciuró','Xavier Caralt','Isidre Escala'];
+const JUGATS = {'23-6':'Ja jugat el 2 de desembre. No compta.','23-8':'Ja jugat el 2 de desembre. No compta.'};
+const MES = ['de gener','de febrer','de març',"d'abril",'de maig','de juny','de juliol',"d'agost",'de setembre',"d'octubre",'de novembre','de desembre'];
+const DIA = ['diumenge','dilluns','dimarts','dimecres','dijous','divendres','dissabte'];
+const MAQUETA = !/^https:\/\/script\.google\.com\//.test(URL_ENVIAMENT);
+const PROVA = /[?&]prova\b/.test(location.search);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const codi = (j,i) => 'P' + (191 + (j-20)*10 + i);
+const TOTAL = CAL.length*10 - Object.keys(JUGATS).length;
+const CLAU = PROVA ? 'porra2prova-' : 'porra2-';
+let nom = null, pr = {}, actual = 20;
+const ld = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e) { return null; } };
+const sv = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+const dataTxt = iso => { const [y,m,d] = iso.split('-').map(Number); const w = new Date(y,m-1,d).getDay();
+  return w===0 ? 'cap de setmana del '+d+' '+MES[m-1] : DIA[w]+' '+d+' '+MES[m-1]; };
+const quan = t => { const d = new Date(t); return d.getDate()+' '+MES[d.getMonth()]+' a les '+d.getHours()+'.'+String(d.getMinutes()).padStart(2,'0'); };
+const ple = k => !!(pr[k] && pr[k][0] !== '' && pr[k][1] !== '' && pr[k][0] != null && pr[k][1] != null);
+const omplertsJ = J => J.m.filter((_,i) => !JUGATS[J.j+'-'+i] && ple(J.j+'-'+i)).length;
+const totalJ = J => J.m.filter((_,i) => !JUGATS[J.j+'-'+i]).length;
+$('maq').hidden = !MAQUETA; $('prv').hidden = !PROVA || MAQUETA;
+$('noms').innerHTML = NOMS.map(n => `<button class="nom" type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+const tancat = () => new Date() > TERMINI;
+
+function pintaJbs(){
+  $('jbs').innerHTML = CAL.map(J => { const o = omplertsJ(J), t = totalJ(J), c = o===t;
+    return `<button class="jb${c?' ple':''}" type="button" data-j="${J.j}" aria-current="${J.j===actual}"><b>J${J.j}</b><small>${c?'✓ '+o:o+' de '+t}</small></button>`; }).join('');
+}
+function compta(){
+  const n = CAL.reduce((s,J) => s + omplertsJ(J), 0);
+  $('bc').textContent = n+'/'+TOTAL; $('pi').style.width = (100*n/TOTAL)+'%';
+  return n;
+}
+function mostra(j, focus){
+  actual = j; const J = CAL.find(x => x.j===j);
+  $('jor').innerHTML = `<div class="jh"><h3>Jornada ${j}</h3><span>${dataTxt(J.d)}</span></div>`
+    + (j===20 ? `<p class="ajuda">A cada partit, a dalt hi ha l'equip de casa i a sota el de fora. Escriu els gols de cadascun: el cursor passa sol a la casella següent.</p>` : '')
+    + J.m.map((p,i) => { const k = j+'-'+i, n = `<span class="n">${i+1}</span>`;
+      if (JUGATS[k]) return `<div class="m jugat">${n}<span class="t">${esc(p[0])} – ${esc(p[1])}</span><span class="tag">${JUGATS[k]}</span></div>`;
+      const v = pr[k] || ['',''];
+      return `<div class="m${ple(k)?' ple':''}" id="r${k}">${n}<span class="t">${esc(p[0])}</span><input id="g${k}-0" data-k="${k}" data-s="0" value="${esc(v[0]??'')}" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Gols ${esc(p[0])}"><span class="t">${esc(p[1])}</span><input id="g${k}-1" data-k="${k}" data-s="1" value="${esc(v[1]??'')}" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Gols ${esc(p[1])}"></div>`;
+    }).join('');
+  $('ant').hidden = j===20; $('ant').textContent = '← Jornada '+(j-1);
+  $('seg').textContent = j===38 ? 'Revisar i enviar' : 'Jornada '+(j+1)+' →';
+  pintaJbs(); compta();
+  if (focus) { const f = [...$('jor').querySelectorAll('input')].find(el => !el.value); $('jor').querySelector('.jh').scrollIntoView({behavior:'smooth'}); if (f) setTimeout(() => f.focus({preventScroll:true}), 350); }
+}
+function estat(){
+  const e = ld(CLAU+'enviat-'+nom);
+  $('estat').className = 'estat' + (e ? ' ok' : '');
+  $('estat').textContent = e ? `Enviat el ${quan(e.t)}: ${e.n} de ${TOTAL} partits. Si canvies res, torna a enviar.` : 'Encara no has enviat res. Es va desant en aquest mòbil mentre escrius.';
+}
+function tria(n){
+  nom = n; sv(CLAU+'nom', n); pr = ld(CLAU+n) || {};
+  $('pasNom').hidden = true; $('pasQui').hidden = false; $('quiNom').textContent = n; estat();
+  $('bar').hidden = false; $('full').classList.remove('off');
+  const prim = CAL.find(J => omplertsJ(J) < totalJ(J)); mostra(prim ? prim.j : 20, false);
+}
+$('noms').addEventListener('click', e => { const b = e.target.closest('.nom'); if (b) { tria(b.dataset.n); mostra(actual, true); } });
+$('canvia').addEventListener('click', () => { $('pasNom').hidden = false; $('pasQui').hidden = true; $('bar').hidden = true; $('full').classList.add('off'); $('pasNom').scrollIntoView({behavior:'smooth'}); });
+$('jbs').addEventListener('click', e => { const b = e.target.closest('.jb'); if (b && nom) mostra(+b.dataset.j, true); });
+$('ant').addEventListener('click', () => mostra(actual-1, true));
+$('seg').addEventListener('click', () => actual===38 ? revisa() : mostra(actual+1, true));
+$('jor').addEventListener('input', e => {
+  const el = e.target; if (!el.dataset.k) return;
+  el.value = el.value.replace(/\D/g,'').slice(-1);
+  const k = el.dataset.k; pr[k] = pr[k] || ['','']; pr[k][+el.dataset.s] = el.value; sv(CLAU+nom, pr);
+  $('r'+k).classList.toggle('ple', ple(k)); pintaJbs(); compta();
+  if (el.value === '') return;
+  const ins = [...$('jor').querySelectorAll('input')], nx = ins[ins.indexOf(el)+1];
+  if (nx) nx.focus(); else if (actual < 38) mostra(actual+1, true); else { el.blur(); revisa(); }
+});
+$('jor').addEventListener('keydown', e => { const el = e.target; if (e.key==='Backspace' && el.dataset.k && el.value==='') { const ins = [...$('jor').querySelectorAll('input')], pv = ins[ins.indexOf(el)-1]; if (pv) { pv.focus(); e.preventDefault(); } } });
+
+function obre(t, p, ok, falt){
+  $('revT').textContent = t; $('revP').textContent = p;
+  $('revF').innerHTML = (falt||[]).map(j => `<button type="button" data-j="${j}">J${j}</button>`).join('');
+  $('revOk').hidden = !ok; if (ok) $('revOk').textContent = ok; $('revOk').disabled = false;
+  $('revNo').textContent = ok ? 'Tornar al butlletí' : 'Entesos';
+  $('rev').hidden = false;
+}
+function revisa(){
+  if (tancat()) { obre("El termini s'ha acabat", "Ja no es poden enviar pronòstics.", null); return; }
+  const n = compta(), falt = CAL.filter(J => omplertsJ(J) < totalJ(J)).map(J => J.j);
+  if (n === TOTAL) obre('Tot omplert', `${nom}, has omplert els ${TOTAL} partits. Prem el botó verd per enviar-los a en Conrad.`, 'Enviar a en Conrad');
+  else obre(`Falten ${TOTAL-n} partits`, n ? 'Pots enviar el que tens i acabar-ho un altre dia. Jornades amb partits buits:' : 'Encara no has omplert cap partit.', n ? 'Enviar el que tinc' : null, falt);
+}
+async function envia(){
+  const n = compta(), prediccions = {};
+  CAL.forEach(J => J.m.forEach((_,i) => { const k = J.j+'-'+i; if (JUGATS[k]) return; const v = pr[k] || ['','']; prediccions[codi(J.j,i)] = (v[0]!==''&&v[1]!==''&&v[0]!=null&&v[1]!=null) ? v[0]+'-'+v[1] : ''; }));
+  if (MAQUETA) { obre('Això és una maqueta', `En la versió de veritat, els ${n} pronòstics d'en ${nom} arribarien ara al full de càlcul d'en Conrad i ell rebria un correu. Aquí no s'ha enviat res.`, null); return; }
+  $('revOk').disabled = true; $('revOk').textContent = 'Enviant…';
+  try {
+    const r = await fetch(URL_ENVIAMENT, {method:'POST', body: JSON.stringify({nom, prova: PROVA, omplerts: n, prediccions})});
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'error');
+    sv(CLAU+'enviat-'+nom, {t: Date.now(), n}); estat();
+    obre('Rebut!', n===TOTAL ? `Gràcies, ${nom}. En Conrad ja té els teus ${TOTAL} pronòstics.` : `Gràcies, ${nom}. En Conrad ja té els ${n} partits que has omplert. Recorda acabar els que falten abans del 7 de gener i tornar a enviar.`, null);
+  } catch(err) {
+    obre("No s'ha pogut enviar", "Comprova que tens connexió a internet i torna-ho a provar. Els teus resultats no s'han perdut: estan desats en aquest mòbil.", 'Tornar a provar');
+  }
+}
+$('bEnv').addEventListener('click', revisa);
+$('revOk').addEventListener('click', envia);
+$('revNo').addEventListener('click', () => { $('rev').hidden = true; });
+$('revF').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('rev').hidden = true; mostra(+b.dataset.j, true); } });
+document.addEventListener('keydown', e => { if (e.key==='Escape') $('rev').hidden = true; });
+if (tancat()) { $('tancat').hidden = false; $('pasNom').hidden = true; $('full').hidden = true; }
+else { const d = ld(CLAU+'nom'); if (d && NOMS.includes(d)) tria(d); else { mostra(20, false); } }
+}
+</script>
+
+</body>
+</html>
